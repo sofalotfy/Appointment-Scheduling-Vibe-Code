@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointment Scheduler</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">&#128198;</span>
+        <div class="brand-text">
+          <h1>Appointment Scheduler</h1>
+          <p>Book, reschedule, check or cancel your slot in seconds.</p>
+        </div>
+      </div>
+      <nav class="header-nav" aria-label="Sections">
+        <a href="#book-section">Book</a>
+        <a href="#check-section">Check</a>
+        <a href="#cancel-section">Cancel</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section id="book-section" class="card">
+      <div class="card-head">
+        <h2>Book an appointment</h2>
+        <button id="reset-flow" class="btn btn-ghost btn-sm" type="button" hidden>Start over</button>
+      </div>
+
+      <ol class="steps" aria-label="Booking progress">
+        <li class="step" data-step="1"><span class="step-num">1</span><span class="step-label">Pick a day</span></li>
+        <li class="step" data-step="2"><span class="step-num">2</span><span class="step-label">Pick a time</span></li>
+        <li class="step" data-step="3"><span class="step-num">3</span><span class="step-label">Confirm</span></li>
+      </ol>
+
+      <div id="days-block">
+        <h3 class="block-title">Available days <span class="muted">— next two weeks</span></h3>
+        <div id="days-grid" class="days-grid" aria-live="polite"></div>
+      </div>
+
+      <div id="slots-block" hidden>
+        <h3 class="block-title">Available times</h3>
+        <p id="day-summary" class="muted"></p>
+        <div id="slots-grid" class="slots-grid" aria-live="polite"></div>
+      </div>
+
+      <div id="details-block" hidden>
+        <h3 class="block-title">Your details</h3>
+        <form id="book-form" class="book-form">
+          <label for="book-name" class="field-label">Your name</label>
+          <input id="book-name" class="text-input" type="text" placeholder="e.g. Alice" autocomplete="off" required>
+          <p id="book-summary" class="book-summary"></p>
+          <div class="form-actions">
+            <button id="book-submit" class="btn btn-primary" type="submit">Book appointment</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section id="check-section" class="card">
+        <div class="card-head">
+          <h2>Check an appointment</h2>
+        </div>
+        <p class="muted">Find out when your appointment is scheduled.</p>
+        <form id="check-form" class="form-row">
+          <label for="check-name" class="visually-hidden">Your name</label>
+          <input id="check-name" class="text-input" type="text" placeholder="Your name" autocomplete="off" required>
+          <button id="check-submit" class="btn btn-secondary" type="submit">Check</button>
+        </form>
+        <div id="check-result" aria-live="polite"></div>
+      </section>
+
+      <section id="cancel-section" class="card">
+        <div class="card-head">
+          <h2>Cancel an appointment</h2>
+        </div>
+        <p class="muted">Remove your booking permanently.</p>
+        <form id="cancel-form" class="form-row">
+          <label for="cancel-name" class="visually-hidden">Your name</label>
+          <input id="cancel-name" class="text-input" type="text" placeholder="Your name" autocomplete="off" required>
+          <button id="cancel-submit" class="btn btn-danger" type="submit">Cancel appointment</button>
+        </form>
+        <div id="cancel-result" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Appointment Scheduler &mdash; one service, one calendar, no double-booking.</p>
+  </footer>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <div id="modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h3 id="modal-title">Reschedule your appointment?</h3>
+      <p class="muted">You already have an appointment booked under this name.</p>
+      <div class="modal-compare">
+        <div class="compare-item">
+          <span class="compare-label">Current</span>
+          <span id="modal-existing" class="compare-value"></span>
+        </div>
+        <span class="compare-arrow" aria-hidden="true">&rarr;</span>
+        <div class="compare-item">
+          <span class="compare-label">New</span>
+          <span id="modal-new" class="compare-value"></span>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="modal-cancel" class="btn btn-ghost" type="button">Keep current</button>
+        <button id="modal-confirm" class="btn btn-primary" type="button">Reschedule</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
