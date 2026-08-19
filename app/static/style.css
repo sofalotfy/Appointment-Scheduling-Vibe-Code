@@ -301,6 +301,17 @@ body {
 
 .btn-sm { padding: 0.35rem 0.75rem; font-size: 0.82rem; }
 
+.field-error {
+  color: var(--danger);
+  font-size: 0.82rem;
+  font-weight: 600;
+  align-self: center;
+  white-space: nowrap;
+}
+
+.form-actions .field-error,
+.form-row .field-error { margin-left: 0.25rem; }
+
 /* ---------- Results ---------- */
 
 .result-card {

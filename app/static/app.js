@@ -15,14 +15,21 @@ const els = {
   bookForm: document.getElementById("book-form"),
   bookName: document.getElementById("book-name"),
   bookSummary: document.getElementById("book-summary"),
+  bookError: document.getElementById("book-error"),
   resetFlow: document.getElementById("reset-flow"),
   steps: document.querySelectorAll(".step"),
   checkForm: document.getElementById("check-form"),
   checkName: document.getElementById("check-name"),
+  checkError: document.getElementById("check-error"),
   checkResult: document.getElementById("check-result"),
   cancelForm: document.getElementById("cancel-form"),
   cancelName: document.getElementById("cancel-name"),
+  cancelError: document.getElementById("cancel-error"),
   cancelResult: document.getElementById("cancel-result"),
+  cancelModal: document.getElementById("cancel-modal"),
+  cancelModalName: document.getElementById("cancel-modal-name"),
+  cancelModalConfirm: document.getElementById("cancel-modal-confirm"),
+  cancelModalCancel: document.getElementById("cancel-modal-cancel"),
   toasts: document.getElementById("toast-container"),
   modal: document.getElementById("modal"),
   modalExisting: document.getElementById("modal-existing"),
@@ -62,6 +69,16 @@ async function api(url, options) {
 
 function detailOf(body, fallback) {
   return body && body.detail ? body.detail : fallback;
+}
+
+function showFieldError(el, message) {
+  el.textContent = message;
+  el.hidden = false;
+}
+
+function clearFieldError(el) {
+  el.hidden = true;
+  el.textContent = "";
 }
 
 /* ---------- Toasts ---------- */
@@ -227,7 +244,15 @@ function resetFlow() {
 els.bookForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const name = els.bookName.value;
-  if (!name.trim() || !state.selectedDate || !state.selectedTime) return;
+  clearFieldError(els.bookError);
+  if (!name.trim()) {
+    showFieldError(els.bookError, "Enter your name");
+    return;
+  }
+  if (!state.selectedDate || !state.selectedTime) {
+    showFieldError(els.bookError, "Pick a day and a time first");
+    return;
+  }
 
   const payload = { name, date: state.selectedDate, time: state.selectedTime };
   const opts = {
@@ -305,9 +330,10 @@ els.modalConfirm.addEventListener("click", async () => {
 els.checkForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const name = els.checkName.value;
+  clearFieldError(els.checkError);
   els.checkResult.innerHTML = "";
   if (!name.trim()) {
-    toast("Enter your name", "error");
+    showFieldError(els.checkError, "Enter your name");
     return;
   }
 
@@ -351,20 +377,41 @@ els.checkForm.addEventListener("submit", async (e) => {
 els.cancelForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const name = els.cancelName.value;
+  clearFieldError(els.cancelError);
   els.cancelResult.innerHTML = "";
   if (!name.trim()) {
-    toast("Enter your name", "error");
+    showFieldError(els.cancelError, "Enter your name");
     return;
   }
+  openCancelModal(name);
+});
 
-  const btn = els.cancelForm.querySelector("button[type=submit]");
-  btn.disabled = true;
+function openCancelModal(name) {
+  els.cancelModalName.textContent = name;
+  els.cancelModal.hidden = false;
+  els.cancelModalConfirm.focus();
+}
+
+function closeCancelModal() {
+  els.cancelModal.hidden = true;
+}
+
+els.cancelModalCancel.addEventListener("click", closeCancelModal);
+
+els.cancelModal.addEventListener("click", (e) => {
+  if (e.target === els.cancelModal) closeCancelModal();
+});
+
+els.cancelModalConfirm.addEventListener("click", async () => {
+  const name = els.cancelModalName.textContent;
+  els.cancelModalConfirm.disabled = true;
   const { res, body } = await api("/api/cancel", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ name }),
   });
-  btn.disabled = false;
+  els.cancelModalConfirm.disabled = false;
+  closeCancelModal();
 
   if (res.ok) {
     toast(body.message || "Appointment cancelled", "success");
@@ -388,3 +435,7 @@ els.cancelForm.addEventListener("submit", async (e) => {
 els.resetFlow.addEventListener("click", resetFlow);
 setStep(1);
 loadDays();
+
+els.bookName.addEventListener("input", () => clearFieldError(els.bookError));
+els.checkName.addEventListener("input", () => clearFieldError(els.checkError));
+els.cancelName.addEventListener("input", () => clearFieldError(els.cancelError));
