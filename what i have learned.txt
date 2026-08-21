@@ -27,15 +27,3 @@ Pipe Line:-
 	
 	7. Verify → The human starts reviewing the results and prompting the AI for any necessary modifications.
 
-
-
-
-
-
-
-
-
-
-
-d pipeline for AI to control it's chain of thought
-	the framework structu
