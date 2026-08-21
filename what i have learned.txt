@@ -1,0 +1,41 @@
+what i have learned 
+Frame Work
+	using Spec-Kit can make a good pipeline for AI to control it's chain of thought
+	Structure:-
+		Integrations Folder → A collection of integrations. Each integration contains a list of commands that can be used.
+		Memory Folder → Stores the constitution.md file.
+		Scripts Folder → Contains scripts that can be used by the integrations.
+		Templates Folder → Contains templates for the Markdown (.md) files.
+		Workflow Folder → Contains the workflow.yml file that governs how the pipeline works.
+			
+
+
+Pipe Line:-
+	1. Constitution → General guidelines that should be considered across all features of the project.
+
+	2. Spec → Created for each feature added to the project. 
+		Specifies all the functionality, assumptions, constraints, user stories, etc., as well as the repository branch where the changes should be applied.
+
+	3. Clarify → Completion of the spec file.
+		The AI scans the spec file and asks about any ambiguities, then adds your answers to the spec file to create a completed version.
+		
+	4. Plan → Generates the implementation plan from a high-level perspective. In my case, it was almost the same as the spec file.
+	
+	5. Tasks → Decomposes the big plan into small tasks, with several tasks grouped into phases.
+	
+	6. Implement → Starts generating the code to implement the tasks.
+	
+	7. Verify → The human starts reviewing the results and prompting the AI for any necessary modifications.
+
+
+
+
+
+
+
+
+
+
+
+d pipeline for AI to control it's chain of thought
+	the framework structu
